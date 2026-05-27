@@ -1,0 +1,191 @@
+# Product3D-AI — MLOps & Pipeline Configuration
+# ================================================
+# Experiment tracking, CI/CD, cloud training su RunPod/Lambda Labs
+
+version: "1.0"
+project: "product3d-ai"
+author: "AI Engineer"
+
+# ─────────────────────────────────────────────
+# INFRASTRUTTURA CLOUD
+# ─────────────────────────────────────────────
+
+cloud:
+  provider: runpod          # runpod | lambda_labs | vast_ai
+  gpu_type: "A100-80GB"     # per training LoRA 3D
+  gpu_count: 1
+  disk_gb: 100
+  container_image: "runpod/pytorch:2.1.0-py3.10-cuda11.8.0"
+  
+  # Inferenza edge (quantizzata)
+  inference_gpu: "A10G-24GB"
+
+# ─────────────────────────────────────────────
+# EXPERIMENT TRACKING
+# ─────────────────────────────────────────────
+
+tracking:
+  wandb:
+    project: "product3d-lora"
+    entity: "your-username"
+    tags: ["lora", "3d-generation", "diffusion", "product"]
+    log_media: true         # log immagini generate durante eval
+    log_freq: 10            # ogni N step
+  
+  mlflow:
+    experiment: "product3d-finetuning"
+    tracking_uri: "http://localhost:5000"
+    artifact_location: "s3://your-bucket/mlflow-artifacts"
+    auto_log_pytorch: true
+
+# ─────────────────────────────────────────────
+# PIPELINE STAGES
+# ─────────────────────────────────────────────
+
+pipeline:
+  stages:
+    - name: "data_generation"
+      script: "src/dataset/blender_dataset_generator.py"
+      config:
+        n_meshes: 1000
+        n_views_per_mesh: 32
+        image_size: 512
+        render_engine: "CYCLES"
+        samples: 128
+        parallel_workers: 4
+      output: "data/renders/"
+      
+    - name: "feature_extraction"
+      script: "src/dataset/blender_dataset_generator.py"
+      config:
+        backbone: "dinov2_base"
+        batch_size: 64
+        cache_path: "data/features/"
+      depends_on: ["data_generation"]
+      
+    - name: "dataset_split"
+      config:
+        train_ratio: 0.80
+        val_ratio: 0.10
+        test_ratio: 0.10
+        stratify: true
+        seed: 42
+      output: "data/splits/"
+      depends_on: ["feature_extraction"]
+
+    - name: "lora_finetuning"
+      script: "src/training/lora_trainer.py"
+      config:
+        base_model: "stabilityai/stable-zero123"
+        lora_r: 16
+        lora_alpha: 32
+        learning_rate: 1.0e-4
+        batch_size: 4
+        accumulation_steps: 4
+        num_epochs: 50
+        mixed_precision: "bf16"
+        warmup_steps: 500
+      depends_on: ["dataset_split"]
+      output: "checkpoints/"
+
+    - name: "segmentation_training"
+      script: "src/training/segmentation_trainer.py"
+      config:
+        backbone: "dinov2_base"
+        freeze_backbone_epochs: 5
+        learning_rate: 5.0e-5
+        batch_size: 8
+        num_epochs: 30
+        multitask_loss_weighting: "uncertainty"
+      depends_on: ["dataset_split"]
+
+    - name: "model_optimization"
+      script: "src/inference/segmentation_pipeline.py"
+      config:
+        export_onnx: true
+        build_tensorrt: true
+        fp16: true
+        target_latency_ms: 33    # 30 FPS target
+      depends_on: ["segmentation_training"]
+      output: "exports/"
+
+    - name: "evaluation"
+      script: "scripts/evaluate.py"
+      config:
+        metrics:
+          - "FID"              # quality 3D generation
+          - "CLIP_score"       # semantic alignment
+          - "mIoU"             # segmentation
+          - "PCK@0.1"          # keypoint accuracy
+          - "SAD"              # sum of absolute differences (matting)
+          - "MSE_alpha"        # alpha matting quality
+      depends_on: ["lora_finetuning", "model_optimization"]
+
+    - name: "push_to_hub"
+      config:
+        hf_model_id: "your-username/product3d-lora"
+        hf_dataset_id: "your-username/product3d-multiview"
+        push_lora_weights: true
+        push_model_card: true
+      depends_on: ["evaluation"]
+
+# ─────────────────────────────────────────────
+# HYPERPARAMETER SWEEP (W&B)
+# ─────────────────────────────────────────────
+
+sweep:
+  method: "bayes"
+  metric:
+    name: "val/loss"
+    goal: "minimize"
+  parameters:
+    learning_rate:
+      distribution: "log_uniform_values"
+      min: 1.0e-5
+      max: 1.0e-3
+    lora_r:
+      values: [4, 8, 16, 32]
+    lora_alpha:
+      values: [8, 16, 32, 64]
+    batch_size:
+      values: [2, 4, 8]
+    warmup_steps:
+      values: [200, 500, 1000]
+
+# ─────────────────────────────────────────────
+# VALUTAZIONE MODELLI
+# ─────────────────────────────────────────────
+
+evaluation:
+  metrics_3d_generation:
+    FID:
+      description: "Fréchet Inception Distance — qualità e diversità immagini"
+      target: "<30"
+    CLIP_score:
+      description: "Allineamento semantico input-output"
+      target: ">0.25"
+    PSNR:
+      description: "Peak Signal-to-Noise Ratio"
+      target: ">25 dB"
+    SSIM:
+      description: "Structural Similarity Index"
+      target: ">0.75"
+
+  metrics_segmentation:
+    mIoU:
+      description: "Mean Intersection over Union per-componente"
+      target: ">0.80"
+    F1_alpha:
+      description: "F1 score del matte alfa"
+      target: ">0.90"
+    PCK_01:
+      description: "Percentage of Correct Keypoints @ 0.1"
+      target: ">0.75"
+
+  metrics_inference:
+    latency_ms:
+      description: "Latenza end-to-end (GPU A10G)"
+      target: "<33ms (30 FPS)"
+    throughput_fps:
+      description: "Throughput batch=1"
+      target: ">30 FPS"

@@ -1,0 +1,132 @@
+================================================================================
+                        DevPlusLLM — SOFTWARE LICENSE
+================================================================================
+
+  Copyright (c) 2026 DevPlusLLM Project — Tutti i diritti riservati.
+  Unauthorized copying, distribution or use is strictly prohibited.
+
+================================================================================
+  !! ATTENZIONE — LEGGERE PRIMA DI UTILIZZARE IL SOFTWARE !!
+================================================================================
+
+  Questo file contiene il codice di licenza necessario per avviare DevPlusLLM.
+  Conservalo nella stessa cartella del file DevPlusLLM.html.
+  Senza questo file e il relativo codice licenza, il software non è utilizzabile.
+
+================================================================================
+  ► CODICE LICENZA — DA COPIARE IN DevPlusLLM AL PRIMO AVVIO
+================================================================================
+
+  LICENSE-KEY: DEVPLUSLLM-2026-BETA-FREE-0001
+
+  Tipo licenza : BETA / Uso personale e didattico
+  Titolare     : [Nome Utente / Organizzazione]
+  Emessa il    : 13 maggio 2026
+  Scadenza     : 13 maggio 2027
+  Dispositivi  : 1 (singolo dispositivo)
+
+================================================================================
+  ► CODICI AGGIUNTIVI (uso multi-dispositivo — opzionale)
+================================================================================
+
+  LICENSE-KEY: DEVPLUSLLM-2026-BETA-FREE-0002
+  Tipo: BETA · Secondo dispositivo
+
+  LICENSE-KEY: DEVPLUSLLM-2026-PRO-FULL-0001
+  Tipo: PRO · Funzionalità complete
+
+  LICENSE-KEY: DEVPLUSLLM-2026-PRO-FULL-0002
+  Tipo: PRO · Secondo dispositivo PRO
+
+================================================================================
+  COME ATTIVARE
+================================================================================
+
+  1. Apri DevPlusLLM.html nel browser (Chrome, Firefox, Edge)
+  2. Nella schermata di accesso, copia il codice LICENSE-KEY sopra
+  3. Incollalo nel campo "Codice Licenza" e clicca "Verifica & Accedi"
+  4. L'attivazione viene memorizzata per 365 giorni su quel dispositivo
+
+================================================================================
+  TERMINI D'USO — LICENZA PROPRIETARIA
+================================================================================
+
+1. CONCESSIONE DI LICENZA
+
+   1.1  USO PERSONALE E NON COMMERCIALE
+        Previa accettazione dei presenti termini, al licenziatario ("Utente")
+        è concessa una licenza limitata, non esclusiva, non trasferibile e
+        revocabile per:
+        (a) installare ed eseguire il Software su dispositivi di proprietà
+            dell'Utente esclusivamente per uso personale, didattico o di ricerca;
+        (b) effettuare copie di backup del Software per uso esclusivo dell'Utente.
+
+   1.2  USO COMMERCIALE
+        Qualsiasi utilizzo commerciale richiede la stipula di un accordo scritto
+        con il titolare del copyright.
+        Contatto: devplusllm@protonmail.com
+
+2. RESTRIZIONI
+
+   All'Utente è ESPRESSAMENTE VIETATO:
+
+   2.1  Rimuovere, alterare o oscurare qualsiasi avviso di copyright o di
+        licenza presente nel Software o in questo file.
+
+   2.2  Decompilare, disassemblare o tentare di derivare il codice sorgente
+        da componenti del Software.
+
+   2.3  Distribuire, pubblicare, cedere in locazione, sublicenziare o
+        trasferire il Software o le chiavi di licenza a terzi senza previa
+        autorizzazione scritta.
+
+   2.4  Condividere, pubblicare o distribuire i codici LICENSE-KEY contenuti
+        in questo file: essi sono strettamente personali e legati alla presente
+        licenza.
+
+   2.5  Utilizzare il Software per scopi illegali o in violazione di leggi
+        applicabili in qualsiasi giurisdizione.
+
+3. PROPRIETÀ INTELLETTUALE
+
+   Il Software e tutta la documentazione associata sono e rimangono di
+   esclusiva proprietà del titolare del copyright. La presente Licenza non
+   trasferisce all'Utente alcun diritto di proprietà intellettuale.
+
+4. COMPONENTI DI TERZE PARTI
+
+   - Google Fonts (JetBrains Mono, Syne) — SIL Open Font License 1.1
+   - LM Studio API — soggetto a Termini di Servizio LM Studio (lmstudio.ai)
+
+5. ESCLUSIONE DI GARANZIE
+
+   IL SOFTWARE È FORNITO "COSÌ COM'È" SENZA GARANZIE DI ALCUN TIPO.
+   IL TITOLARE NON GARANTISCE ASSENZA DI ERRORI O FUNZIONAMENTO ININTERROTTO.
+
+6. LIMITAZIONE DI RESPONSABILITÀ
+
+   IN NESSUN CASO IL TITOLARE SARÀ RESPONSABILE PER DANNI DIRETTI, INDIRETTI,
+   INCIDENTALI O CONSEQUENZIALI DERIVANTI DALL'USO DEL SOFTWARE.
+
+7. LEGGE APPLICABILE
+
+   Legge italiana — Foro esclusivo: Tribunale di Milano (Italia).
+
+8. DURATA E RISOLUZIONE
+
+   La Licenza decade automaticamente in caso di violazione dei presenti termini.
+   All'atto della risoluzione l'Utente dovrà cessare ogni utilizzo e distruggere
+   tutte le copie in suo possesso.
+
+================================================================================
+  CONTATTI
+================================================================================
+
+  Email (licenze / supporto) : devplusllm@protonmail.com
+  LM Studio                  : https://lmstudio.ai/download
+  Anno di prima pubblicazione: 2026
+
+================================================================================
+  Copyright (c) 2026 DevPlusLLM Project — Tutti i diritti riservati.
+  This license file must remain in the same folder as DevPlusLLM.html.
+================================================================================

@@ -1,0 +1,60 @@
+# Product3D-AI — Requirements
+# Python 3.10+ | CUDA 11.8+ | PyTorch 2.x
+
+# ─── Core Deep Learning ───────────────────────
+torch>=2.1.0
+torchvision>=0.16.0
+torchaudio>=2.1.0
+
+# ─── Hugging Face Ecosystem ──────────────────
+transformers>=4.37.0
+diffusers>=0.25.0
+peft>=0.8.0                    # LoRA, IA3, etc.
+accelerate>=0.26.0
+huggingface_hub>=0.20.0
+datasets>=2.16.0
+safetensors>=0.4.0
+
+# ─── Computer Vision ─────────────────────────
+opencv-python-headless>=4.9.0
+Pillow>=10.2.0
+scikit-image>=0.22.0
+albumentations>=1.3.1          # data augmentation
+
+# ─── 3D & Geometry ───────────────────────────
+# bpy==4.0.0                   # Blender Python API (installa separatamente)
+trimesh>=4.1.0                 # mesh processing
+open3d>=0.18.0                 # point cloud & mesh
+einops>=0.7.0                  # tensor operations
+
+# ─── MLOps & Experiment Tracking ─────────────
+wandb>=0.16.0
+mlflow>=2.10.0
+tensorboard>=2.15.0
+
+# ─── Data & Utils ────────────────────────────
+numpy>=1.26.0
+scipy>=1.12.0
+pandas>=2.2.0
+tqdm>=4.66.0
+PyYAML>=6.0
+omegaconf>=2.3.0               # config management
+
+# ─── RAG & Workflow ──────────────────────────
+langchain>=0.1.0
+llama-index>=0.10.0
+
+# ─── Deploy & Optimization ───────────────────
+onnx>=1.15.0
+onnxruntime-gpu>=1.17.0
+# tensorrt>=8.6               # installa da NVIDIA wheel
+
+# ─── API & Serving ───────────────────────────
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.9
+
+# ─── Dev & Testing ───────────────────────────
+pytest>=7.4.0
+black>=24.0.0
+ruff>=0.2.0
